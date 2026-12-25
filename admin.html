@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Hunt Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f2;font-family:Arial;color:#173b2b}
+header{background:#064632;color:white;padding:20px}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin-bottom:18px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
+button{background:#087b46;color:white;padding:12px 18px;border:0;border-radius:7px;font-weight:bold;margin:5px;cursor:pointer}
+.danger{background:#b42318}
+.hidden{display:none}
+.item{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px}
+.item img,.item video{width:100%;max-height:230px;object-fit:contain}
+</style>
+</head>
+<body>
+
+<header>
+<h2>TALENT HUNT</h2>
+Sports Association & Cricket Academy
+<h3>Admin Dashboard</h3>
+</header>
+
+<main>
+
+<div class="card" id="login">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="loginAdmin()">Login</button>
+<p id="message"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="card">
+<h2>Welcome, Admin</h2>
+<p>Talent Hunt Sports Management</p>
+<button onclick="logoutAdmin()">Logout</button>
+</div>
+
+<div class="card">
+<h2>Photo & Video Gallery</h2>
+
+<h3>Add New Gallery Item</h3>
+
+<input id="title" placeholder="Title">
+
+<textarea id="description" placeholder="Description"></textarea>
+
+<select id="media_type">
+<option value="video">Video</option>
+<option value="image">Photo</option>
+</select>
+
+<input id="media_url" placeholder="Public media URL">
+
+<input id="album" value="Academy Activities" placeholder="Album">
+
+<input id="display_order" type="number" value="1" placeholder="Display order">
+
+<label>
+<input id="published" type="checkbox" checked style="width:auto">
+Publish on website
+</label>
+
+<br>
+<button onclick="addGallery()">Add to Gallery</button>
+<p id="galleryMessage"></p>
+</div>
+
+<div class="card">
+<h2>Existing Gallery Items</h2>
+<div id="galleryList">Loading...</div>
+</div>
+
+</div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://bjxjuufiootweinmqryt.supabase.co";
+
+// Replace with your actual publishable key from Supabase API Keys.
+const SUPABASE_ANON_KEY = "sb_publishable_uBz5-aZdj1lMRytlRnuPvQ_ZeXs-fxz";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+
+let currentProfile = null;
+
+async function loginAdmin(){
+
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("message");
+
+msg.textContent="Checking login...";
+
+const {data,error}=await db.auth.signInWithPassword({
+email,password
+});
+
+if(error){
+msg.textContent=error.message;
+return;
+}
+
+const {data:profile,error:profileError}=await db
+.from("profiles")
+.select("*")
+.eq("id",data.user.id)
+.single();
+
+if(profileError || !profile ||
+!["founder","admin"].includes(profile.role) ||
+profile.can_manage_gallery !== true){
+
+await db.auth.signOut();
+msg.textContent="You are not authorised.";
+return;
+}
+
+currentProfile=profile;
+
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+
+loadGallery();
+}
+
+async function loadGallery(){
+
+const list=document.getElementById("galleryList");
+list.textContent="Loading gallery...";
+
+const {data,error}=await db
+.from("gallery_items")
+.select("*")
+.order("display_order",{ascending:true});
+
+if(error){
+list.textContent=error.message;
+return;
+}
+
+list.innerHTML="";
+
+if(!data.length){
+list.textContent="No gallery items found.";
+return;
+}
+
+data.forEach(item=>{
+
+const div=document.createElement("div");
+div.className="item";
+
+const heading=document.createElement("h3");
+heading.textContent=item.title || "Untitled";
+div.appendChild(heading);
+
+if(item.external_url){
+
+const media=item.media_type==="video"
+?document.createElement("video")
+:document.createElement("img");
+
+media.src=item.external_url;
+
+if(item.media_type==="video"){
+media.controls=true;
+}
+
+div.appendChild(media);
+}
+
+const status=document.createElement("p");
+status.textContent=item.is_published
+?"Published":"Not published";
+div.appendChild(status);
+
+const toggle=document.createElement("button");
+toggle.textContent=item.is_published
+?"Unpublish":"Publish";
+
+toggle.onclick=()=>toggleGallery(item.id,!item.is_published);
+div.appendChild(toggle);
+
+const del=document.createElement("button");
+del.textContent="Delete";
+del.className="danger";
+del.onclick=()=>deleteGallery(item.id);
+div.appendChild(del);
+
+list.appendChild(div);
+});
+}
+
+async function addGallery(){
+
+const msg=document.getElementById("galleryMessage");
+
+const title=document.getElementById("title").value.trim();
+const url=document.getElementById("media_url").value.trim();
+
+if(!title || !url){
+msg.textContent="Enter title and public media URL.";
+return;
+}
+
+try{
+new URL(url);
+}catch(e){
+msg.textContent="Enter a valid URL.";
+return;
+}
+
+const {error}=await db.from("gallery_items").insert({
+title,
+description:document.getElementById("description").value,
+media_type:document.getElementById("media_type").value,
+external_url:url,
+storage_path:null,
+album:document.getElementById("album").value || "Academy Activities",
+is_published:document.getElementById("published").checked,
+display_order:Number(document.getElementById("display_order").value)||1,
+created_by:currentProfile.id
+});
+
+if(error){
+msg.textContent=error.message;
+return;
+}
+
+msg.textContent="Gallery item added successfully.";
+
+document.getElementById("title").value="";
+document.getElementById("media_url").value="";
+document.getElementById("description").value="";
+
+loadGallery();
+}
+
+async function toggleGallery(id,value){
+
+const {error}=await db
+.from("gallery_items")
+.update({is_published:value})
+.eq("id",id);
+
+if(error){
+alert(error.message);
+return;
+}
+
+loadGallery();
+}
+
+async function deleteGallery(id){
+
+if(!confirm("Delete this gallery item?"))return;
+
+const {error}=await db
+.from("gallery_items")
+.delete()
+.eq("id",id);
+
+if(error){
+alert(error.message);
+return;
+}
+
+loadGallery();
+}
+
+async function logoutAdmin(){
+await db.auth.signOut();
+location.reload();
+}
+</script>
+</body>
+</html>
