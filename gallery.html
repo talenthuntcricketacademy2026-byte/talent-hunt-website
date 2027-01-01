@@ -1,16 +1,114 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photos and videos from Talent Hunt Sports Association and Talent Hunt Cricket Academy."><title>Gallery | Talent Hunt</title>
-<style>:root{--forest:#0b3828;--deep:#06251b;--gold:#d8b65e;--cream:#f5f5ed;--ink:#17271e;--muted:#68776e;--line:#dce5dc}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}header{background:var(--deep);color:#fff;padding:20px 0}header a{color:#fff;text-decoration:none}.eyebrow{color:#b9d879;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}h1{font-size:clamp(32px,6vw,54px);margin:8px 0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.filters button{border:1px solid var(--line);background:white;border-radius:99px;padding:10px 16px;font-weight:750}.filters button.active{background:var(--forest);color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.empty{background:#fff;border:1px dashed #b9c9b8;border-radius:16px;padding:38px;text-align:center;color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.card img,.card video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8eee6}.card div{padding:13px}.muted{color:var(--muted);font-size:13px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:460px){.grid{grid-template-columns:1fr}}</style></head>
-<body><header><div class="wrap"><a href="/">← Talent Hunt Home</a><div class="eyebrow" style="margin-top:24px">Where Talents Are Born</div><h1>Photo & Video Gallery</h1><p>Training sessions, tournaments, achievements and academy events.</p></div></header>
-<main class="wrap"><nav class="filters" aria-label="Gallery filters"><button class="active" data-filter="all">All</button><button data-filter="training">Training</button><button data-filter="matches">Matches</button><button data-filter="events">Events</button><button data-filter="videos">Videos</button></nav>
-<div id="gallery" class="empty">Loading gallery…</div></main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore cricket coaching, matches, tournaments, events and achievements at Talent Hunt Sports Association and Talent Hunt Cricket Academy, Sandur and Donimalai.">
+<meta name="theme-color" content="#06251b">
+<title>Photo & Video Gallery | Talent Hunt</title>
+<style>
+:root{--forest:#0b3828;--deep:#06251b;--gold:#d8b65e;--lime:#c5df91;--cream:#f5f6ef;--ink:#17271e;--muted:#68776e;--line:#dce5dc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 15%,#176b4b 0,transparent 28%),linear-gradient(125deg,var(--deep),#0b4933 70%,#08734a);color:white;padding:22px 0 48px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff18;border-radius:50%;right:-100px;bottom:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;color:#e4f0e5}
+.eyebrow{color:var(--lime);font-size:12px;letter-spacing:1.7px;text-transform:uppercase;font-weight:800;margin-top:28px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-1.7px;margin:10px 0}
+.intro{color:#d9e8dc;max-width:650px;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-meta span{border:1px solid #ffffff30;background:#ffffff0d;border-radius:99px;padding:7px 12px;font-size:12px;color:#f0f5ef}
+main{padding:28px 0 64px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:white;border-radius:99px;padding:9px 15px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:.18s}
+.filters button:hover{border-color:var(--forest);transform:translateY(-1px)}
+.filters button.active{background:var(--forest);border-color:var(--forest);color:white}
+.search{width:min(280px,100%);border:1px solid var(--line);border-radius:99px;background:white;padding:11px 16px;font:inherit;outline:none}
+.search:focus{border-color:var(--forest);box-shadow:0 0 0 3px #0b382818}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin:12px 2px 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #183c2410;transition:transform .2s,box-shadow .2s;min-width:0}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #183c2418}
+.media{position:relative;display:block;width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#e2eadf,#cbd9ca);overflow:hidden}
+.media img,.media video{width:100%;height:100%;display:block;object-fit:cover}
+.media img{cursor:zoom-in}
+.media video{background:#101813}
+.open-media{position:absolute;right:12px;bottom:12px;border:0;border-radius:99px;background:#06251bdc;color:white;padding:8px 12px;font-weight:700;cursor:pointer}
+.play-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#ffffffed;color:var(--deep);font-size:19px;box-shadow:0 3px 14px #0003;pointer-events:none}
+.card-body{padding:15px 16px 16px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.album{display:inline-flex;align-items:center;border-radius:99px;background:#edf4e8;color:#31583a;padding:4px 9px;font-size:11px;font-weight:800}
+.kind{font-size:11px;color:var(--muted);font-weight:700}
+.card h2{font-size:17px;line-height:1.3;margin:7px 0}
+.card p{font-size:13px;color:var(--muted);margin:7px 0 12px;white-space:pre-wrap}
+.card-actions{display:flex;gap:8px;align-items:center}
+.card-actions button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.card-actions button:hover{border-color:var(--forest);color:var(--forest)}
+.empty{background:white;border:1px dashed #b9c9b8;border-radius:18px;padding:44px 20px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
+footer{background:var(--deep);color:#d9e8dc;padding:24px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:50;background:#020b08ed;display:none;align-items:center;justify-content:center;padding:22px}
+.modal.open{display:flex}
+.modal-inner{width:min(100%,1050px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.modal-media{max-width:100%;max-height:78vh;display:flex;align-items:center;justify-content:center}
+.modal-media img,.modal-media video{max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.modal-caption{color:white;text-align:center}.modal-caption strong{display:block}.modal-caption span{font-size:13px;color:#c5d5ca}
+.modal-close{position:fixed;top:14px;right:16px;border:1px solid #ffffff55;border-radius:50%;width:44px;height:44px;background:#ffffff18;color:white;font-size:25px;cursor:pointer}
+.modal-share{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:99px;padding:9px 15px;font:inherit;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{width:min(100% - 26px,1180px)}.hero{padding-bottom:36px}.grid{grid-template-columns:1fr;gap:14px}.toolbar{align-items:stretch}.search{width:100%}.card-body{padding:13px 14px}.summary{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<a class="back" href="/">← Talent Hunt Home</a>
+<div class="eyebrow">Where Talents Are Born</div>
+<h1>Photo & Video Gallery</h1>
+<p class="intro">Training sessions, tournaments, achievements and academy events from Talent Hunt Sports Association and Talent Hunt Cricket Academy.</p>
+<div class="hero-meta"><span>🏏 Sandur & Donimalai</span><span>📸 Academy moments</span><span>🎥 Match highlights</span></div>
+</div></header>
+<main class="wrap">
+<div class="toolbar"><nav class="filters" aria-label="Gallery filters" id="filters"><button class="active" data-filter="all">All</button><button data-filter="training">Training</button><button data-filter="matches">Matches</button><button data-filter="tournaments">Tournaments</button><button data-filter="events">Events</button><button data-filter="achievements">Achievements</button><button data-filter="videos">Videos</button></nav>
+<input class="search" id="search" type="search" placeholder="Search gallery…" aria-label="Search gallery"></div>
+<div class="summary"><span id="count" aria-live="polite">Loading gallery…</span><span>Public gallery</span></div>
+<section id="gallery" class="empty" aria-live="polite">Loading gallery…</section>
+</main>
+<footer><div class="wrap"><span>© Talent Hunt Sports Association & Cricket Academy</span><a href="/">Back to website</a></div></footer>
+<div class="modal" id="viewer" role="dialog" aria-modal="true" aria-label="Media viewer">
+<button class="modal-close" id="closeViewer" aria-label="Close viewer">×</button>
+<div class="modal-inner"><div class="modal-media" id="modalMedia"></div><div class="modal-caption" id="modalCaption"></div><button class="modal-share" id="modalShare" type="button">Share this media</button></div>
+</div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient("https://bjxjuufiootweinmqryt.supabase.co","sb_publishable_uBz5-aZdj1lMRytlRnuPvQ_ZeXs-fxz");
-const bucket='talent-hunt-media';let items=[];let filter='all';
-const root=document.getElementById('gallery');
-function render(){const shown=items.filter(x=>filter==='all'||(filter==='videos'?x.media_type==='video':x.album.toLowerCase()===filter));if(!shown.length){root.className='empty';root.innerHTML='<h2>No published media yet</h2><p>Photos and videos from Talent Hunt events will appear here.</p><a href="/admin.html">Administrator sign in</a>';return;}root.className='grid';root.innerHTML=shown.map(x=>{const url=x.external_url||(x.storage_path?supabase.storage.from(bucket).getPublicUrl(x.storage_path).data.publicUrl:'');const media=x.media_type==='video'?'<video controls preload="metadata" src="'+url.replace(/"/g,'&quot;')+'"></video>':'<img loading="lazy" src="'+url.replace(/"/g,'&quot;')+'" alt="'+String(x.title).replace(/[&<>"']/g,'')+'">';return '<article class="card">'+media+'<div><strong>'+String(x.title).replace(/[&<>"']/g,'')+'</strong>'+(x.description?'<p>'+String(x.description).replace(/[&<>"']/g,'')+'</p>':'')+'<span class="muted">'+String(x.album).replace(/[&<>"']/g,'')+'</span></div></article>';}).join('');}
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render();}));
+const bucket='talent-hunt-media';
+let items=[],filter='all',searchTerm='',activeItem=null;
+const root=document.getElementById('gallery'),count=document.getElementById('count'),filters=document.getElementById('filters');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mediaUrl(x){return x.external_url||(x.storage_path?supabase.storage.from(bucket).getPublicUrl(x.storage_path).data.publicUrl:'');}
+function albumKey(s){return String(s||'').trim().toLowerCase();}
+function visibleItems(){return items.filter(x=>{const album=albumKey(x.album),matchesFilter=filter==='all'||(filter==='videos'?x.media_type==='video':album===filter);const hay=[x.title,x.description,x.album].join(' ').toLowerCase();return matchesFilter&&hay.includes(searchTerm);});}
+function render(){
+ const shown=visibleItems();count.textContent=shown.length+' '+(shown.length===1?'item':'items')+' · '+items.length+' published';
+ if(!shown.length){root.className='empty';root.innerHTML='<strong>'+(items.length?'No matching media':'Your gallery is getting ready')+'</strong><span>'+(items.length?'Try another album or search term.':'Photos and videos from Talent Hunt events will appear here soon.')+'</span>';return;}
+ root.className='grid';
+ root.innerHTML=shown.map((x,i)=>{const url=mediaUrl(x),isVideo=x.media_type==='video';const title=esc(x.title||'Talent Hunt gallery');const album=esc(x.album||'Academy');const desc=esc(x.description||'');const media=isVideo?'<video controls preload="metadata" playsinline src="'+esc(url)+'"></video><span class="play-mark" aria-hidden="true">▶</span>':'<img loading="lazy" src="'+esc(url)+'" alt="'+title+'" data-open="'+i+'">';return '<article class="card"><div class="media">'+media+'<button class="open-media" type="button" data-open="'+i+'">View '+(isVideo?'video':'photo')+'</button></div><div class="card-body"><div class="card-top"><span class="album">'+album+'</span><span class="kind">'+(isVideo?'VIDEO':'PHOTO')+'</span></div><h2>'+title+'</h2>'+(desc?'<p>'+desc+'</p>':'')+'<div class="card-actions"><button type="button" data-share="'+i+'">Share ↗</button></div></div></article>';}).join('');
+ root.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openViewer(shown[Number(el.dataset.open)])));
+ root.querySelectorAll('[data-share]').forEach(el=>el.addEventListener('click',()=>shareItem(shown[Number(el.dataset.share)])));
+}
+function openViewer(item){if(!item)return;activeItem=item;const url=mediaUrl(item),box=document.getElementById('modalMedia');box.innerHTML=item.media_type==='video'?'<video controls autoplay playsinline src="'+esc(url)+'"></video>':'<img src="'+esc(url)+'" alt="'+esc(item.title)+'">';document.getElementById('modalCaption').innerHTML='<strong>'+esc(item.title)+'</strong><span>'+esc(item.album||'Academy')+(item.description?' · '+esc(item.description):'')+'</span>';document.getElementById('viewer').classList.add('open');document.body.style.overflow='hidden';document.getElementById('closeViewer').focus();}
+function closeViewer(){document.getElementById('viewer').classList.remove('open');document.getElementById('modalMedia').innerHTML='';document.body.style.overflow='';activeItem=null;}
+async function shareItem(item){const url=mediaUrl(item);const shareData={title:item.title||'Talent Hunt Gallery',text:item.description||'Talent Hunt Sports Association & Cricket Academy',url};try{if(navigator.share)await navigator.share(shareData);else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert('Media link copied.');}else{window.prompt('Copy media link:',url);}}catch(e){if(e.name!=='AbortError')alert('Unable to share this media on this device.');}}
+filters.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render();}));
+document.getElementById('search').addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();render();});
+document.getElementById('closeViewer').addEventListener('click',closeViewer);
+document.getElementById('viewer').addEventListener('click',e=>{if(e.target.id==='viewer')closeViewer();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeViewer();});
+document.getElementById('modalShare').addEventListener('click',()=>{if(activeItem)shareItem(activeItem);});
 const {data,error}=await supabase.from('gallery_items').select('id,title,description,media_type,storage_path,external_url,album,is_published,display_order,created_at').eq('is_published',true).order('display_order',{ascending:true}).order('created_at',{ascending:false});
-if(error){root.className='empty';root.textContent='Gallery is temporarily unavailable. Please try again later.';console.error(error);}else{items=data||[];render();}
-</script></body></html>
+if(error){root.className='empty';root.innerHTML='<strong>Gallery temporarily unavailable</strong><span>Please try again shortly.</span>';count.textContent='Unable to load gallery';console.error(error);}else{items=data||[];render();}
+</script>
+</body></html>
