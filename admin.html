@@ -171,12 +171,17 @@ const {data:profile,error:profileError}=await db
 .eq("id",data.user.id)
 .single();
 
-if(profileError || !profile ||
-!["founder","admin"].includes(profile.role) ||
-profile.can_manage_gallery !== true){
-
+if(profileError || !profile){
 await db.auth.signOut();
-msg.textContent="You are not authorised.";
+msg.textContent="Could not verify your Founder profile: "+(profileError?.message||"No profile row found for this signed-in user.")+" Please check that the profiles row ID matches your Authentication user ID.";
+return;
+}
+
+const isFounder=profile.role==="founder";
+const canManageGallery=profile.can_manage_gallery===true;
+if(!isFounder && !canManageGallery){
+await db.auth.signOut();
+msg.textContent="Profile found, but gallery permission is missing. Current role: "+String(profile.role)+"; can_manage_gallery: "+String(profile.can_manage_gallery)+".";
 return;
 }
 
