@@ -13,6 +13,30 @@ header{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur
 section{padding:68px 0}.white{background:white}.sectionhead{max-width:720px;margin-bottom:28px}.kicker{color:var(--green)}h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-1px;margin:8px 0 12px}.lead{color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:23px}.white .card{background:#fff}.symbol{height:42px;width:42px;border-radius:12px;background:#edf4e9;display:grid;place-items:center;margin-bottom:13px;font-size:20px}.card h3{margin:0 0 7px}.card p{margin:0;color:var(--muted);font-size:14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.feature{background:linear-gradient(145deg,#0a3828,#1b704b);color:white;border-radius:22px;min-height:290px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.feature:after{content:"TH";position:absolute;right:8px;bottom:-65px;font-size:210px;font-weight:950;color:#ffffff0c}.feature strong{font-size:28px;line-height:1.2;max-width:350px;z-index:1}.feature span{z-index:1}.tag{border:1px solid #ffffff70;border-radius:99px;padding:6px 12px;font-size:11px;letter-spacing:1px;text-transform:uppercase;width:max-content}.details{list-style:none;padding:0;margin:15px 0}.details li{display:flex;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}.details b{min-width:125px}.notice{background:#edf4e9;border:1px solid #d6e5d3;color:#34533d;border-radius:14px;padding:15px;font-size:14px}.fee{font-size:25px;font-weight:900;color:var(--forest)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#45594b}.field input,.field select,.field textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;width:100%}.field textarea{min-height:90px}.toast{display:none;color:#245b3d;font-size:13px;font-weight:700}.toast.show{display:block}.map{color:var(--green);font-weight:800;font-size:13px;display:inline-block;margin-top:10px}.footer{background:#061f17;color:#e0ebe3;padding:40px 0 20px}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footer p,.footer a{color:#adbf b4;font-size:13px}.footer h4{margin:0 0 8px}.copy{border-top:1px solid #294237;margin-top:25px;padding-top:15px;font-size:12px;color:#91a69a}.anchor{scroll-margin-top:90px}
 @media(max-width:850px){.navlinks{display:none}.grid{grid-template-columns:1fr 1fr}.footergrid{grid-template-columns:1fr 1fr}.footergrid>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.brand-logos img{width:34px;height:34px}.nav{min-height:68px}.brand{font-size:13px}.brand small{font-size:9px}.navright .btn{display:none}.hero{padding:62px 0}.grid,.split,.footergrid,.formgrid{grid-template-columns:1fr}.footergrid>div:first-child{grid-column:auto}section{padding:52px 0}.feature{min-height:230px}.details li{display:block}.details b{display:block}}
+
+/* Live homepage gallery slideshow */
+.home-media{background:linear-gradient(135deg,#f5f5ed,#edf4e9)}
+.home-media .sectionhead{margin-bottom:22px}
+.home-slider{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:22px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 14px 36px #06251b0b}
+.home-slide-stage{position:relative;min-height:300px;border-radius:15px;overflow:hidden;background:#061f17;display:grid;place-items:center}
+.home-slide-stage img,.home-slide-stage video{display:block;width:100%;height:100%;max-height:470px;aspect-ratio:16/10;object-fit:cover;background:#061f17}
+.home-slide-stage video{object-fit:contain}
+.home-slide-info{display:flex;flex-direction:column;justify-content:center;padding:18px 16px}
+.home-slide-info .album{display:inline-flex;width:max-content;background:#edf4e9;color:var(--forest);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:800}
+.home-slide-info h3{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:16px 0 8px;color:var(--forest)}
+.home-slide-info p{color:var(--muted);font-size:14px;margin:0 0 20px}
+.home-slide-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.home-slide-actions a{display:inline-block;background:var(--forest);color:white;border-radius:99px;padding:10px 15px;font-size:13px;font-weight:800}
+.home-slide-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.home-slide-nav{display:flex;align-items:center;gap:8px}
+.home-slide-nav button{border:1px solid var(--line);background:white;color:var(--forest);border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+.home-slide-dots{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap}
+.home-slide-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#b8c7ba;cursor:pointer}
+.home-slide-dots button.active{background:var(--forest);width:23px;border-radius:99px}
+.home-slide-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.home-slider-status{color:var(--muted);font-size:14px;padding:24px;text-align:center}
+@media(max-width:700px){.home-slider{grid-template-columns:1fr;gap:0;padding:10px}.home-slide-stage{min-height:0}.home-slide-stage img,.home-slide-stage video{aspect-ratio:4/3;max-height:340px}.home-slide-info{padding:16px 8px 8px}.home-slide-info h3{margin:10px 0 6px}.home-slide-controls{margin-top:10px}}
+
 </style>
 </head>
 <body>
@@ -24,6 +48,35 @@ section{padding:68px 0}.white{background:white}.sectionhead{max-width:720px;marg
 </div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="eyebrow" data-t="eyebrow">Sports development • Cricket coaching • Community</div><h1 data-t="heroTitle">Where Talents Are Born.</h1><p data-t="heroText">One shared mission: discover local sporting talent, build skills and create opportunities through organised sports and structured cricket coaching.</p><a class="btn" href="#about" data-t="heroBtn">Discover Talent Hunt</a><div class="herofoot"><span data-t="meta1">Sandur & Donimalai</span><span data-t="meta2">Grassroots sports development</span><span data-t="meta3">Cricket coaching for ages 7–25</span></div></div></section>
+
+<section class="home-media" id="homeMediaSlider" aria-label="Latest Talent Hunt photos and videos">
+  <div class="wrap">
+    <div class="sectionhead">
+      <div class="kicker">Latest from Talent Hunt</div>
+      <h2>Academy moments, on the homepage</h2>
+      <p class="lead">Photos and videos published by the academy appear here automatically. New uploads will be added to this slideshow.</p>
+    </div>
+    <div class="home-slider">
+      <div class="home-slide-stage" id="homeSlideStage" aria-live="polite">
+        <div class="home-slider-status">Loading latest photos and videos…</div>
+      </div>
+      <div class="home-slide-info">
+        <span class="album" id="homeSlideAlbum">Talent Hunt</span>
+        <h3 id="homeSlideTitle">Latest academy activities</h3>
+        <p id="homeSlideDescription">Training sessions, matches, tournaments and achievements.</p>
+        <div class="home-slide-actions"><a href="/gallery.html">View full gallery ↗</a></div>
+      </div>
+    </div>
+    <div class="home-slide-controls">
+      <div class="home-slide-nav">
+        <button type="button" id="homeSlidePrev" aria-label="Previous slide">‹</button>
+        <button type="button" id="homeSlideNext" aria-label="Next slide">›</button>
+      </div>
+      <div class="home-slide-dots" id="homeSlideDots" aria-label="Choose slideshow item"></div>
+      <span class="home-slide-count" id="homeSlideCount">0 items</span>
+    </div>
+  </div>
+</section>
 <section class="white anchor" id="about"><div class="wrap split"><div><div class="kicker" data-t="aboutK">One mission, two initiatives</div><h2 data-t="aboutH">Building sporting opportunities close to home.</h2><p class="lead" data-t="aboutP">Talent Hunt brings together a community sports association and a specialist cricket academy. The association supports wider sports development, while the academy delivers structured cricket coaching for aspiring players.</p><div class="notice" data-t="aboutNote">The association and academy are presented together on this website while retaining their separate roles and identities.</div></div><div class="feature"><span class="tag">Talent Hunt</span><strong data-t="feature">Community. Coaching. Confidence. Opportunity.</strong><span data-t="tagline">Where Talents Are Born</span></div></div><div class="grid" style="margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))"><article class="card" style="text-align:center"><img src="assets/talent-hunt-sports-association-logo.png" alt="Talent Hunt Sports Association official logo" style="width:min(100%,230px);height:210px;object-fit:contain"><h3>Talent Hunt Sports Association</h3></article><article class="card" style="text-align:center"><img src="assets/talent-hunt-cricket-academy-logo.jpg" alt="Talent Hunt Cricket Academy official logo" style="width:min(100%,230px);height:210px;object-fit:contain"><h3>Talent Hunt Cricket Academy</h3></article></div></section>
 <section class="anchor" id="association"><div class="wrap"><div class="sectionhead"><div class="kicker" data-t="assocK">The community organisation</div><h2 data-t="assocH">Talent Hunt Sports Association</h2><p class="lead" data-t="assocP">A community-focused sports association working to identify talent, encourage participation and support grassroots sports development in Sandur Taluk.</p></div><div class="grid"><article class="card"><div class="symbol">♧</div><h3 data-t="a1">Grassroots sports</h3><p data-t="a1p">Encouraging children and young people to participate in organised sports and build confidence, fitness and discipline.</p></article><article class="card"><div class="symbol">🏆</div><h3 data-t="a2">Tournaments & events</h3><p data-t="a2p">Organising sporting events that create healthy competition and meaningful playing experience.</p></article><article class="card"><div class="symbol">🤝</div><h3 data-t="a3">Partnerships & support</h3><p data-t="a3p">Working with schools, institutions, sponsors and public bodies to expand access to sports.</p></article></div><div class="card" style="margin-top:18px"><h3 data-t="regTitle">Association registration details</h3><ul class="details"><li><b data-t="regNo">Registration number</b><span>DRBL/SOR/377/2026-27</span></li><li><b data-t="regWith">Registered with</b><span data-t="regBody">District Registrar, Cooperative Society, Ballari</span></li><li><b data-t="address">Address</b><span data-t="fullAddress">H No. 877, Type A Quarter, South Block, Donimalai Township, NMDC, Sandur – 583118, Karnataka, India</span></li></ul></div></div></section>
 <section class="white anchor" id="academy"><div class="wrap"><div class="sectionhead"><div class="kicker" data-t="acadK">The coaching programme</div><h2 data-t="acadH">Talent Hunt Cricket Academy</h2><p class="lead" data-t="acadP">Leather-ball cricket coaching focused on batting, bowling, fielding, fitness, discipline and player development. Eligibility: age group 7–25 years.</p></div><div class="grid"><article class="card"><div class="symbol">🏏</div><h3 data-t="bat">Batting</h3><p data-t="batp">Technique, shot selection, timing and match awareness.</p></article><article class="card"><div class="symbol">🎯</div><h3 data-t="bowl">Bowling</h3><p data-t="bowlp">Run-up, action, line, length and bowling discipline.</p></article><article class="card"><div class="symbol">⚡</div><h3 data-t="field">Fielding & fitness</h3><p data-t="fieldp">Catching, ground fielding, agility, strength and conditioning.</p></article></div>
@@ -72,4 +125,57 @@ document.getElementById("lang").addEventListener("click",switchLang);
 document.getElementById("year").textContent=new Date().getFullYear();
 
 </script>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const homeSupabase=createClient("https://bjxjuufiootweinmqryt.supabase.co","sb_publishable_uBz5-aZdj1lMRytlRnuPvQ_ZeXs-fxz");
+const homeBucket='talent-hunt-media';
+const homeStage=document.getElementById('homeSlideStage');
+const homeTitle=document.getElementById('homeSlideTitle');
+const homeDescription=document.getElementById('homeSlideDescription');
+const homeAlbum=document.getElementById('homeSlideAlbum');
+const homeDots=document.getElementById('homeSlideDots');
+const homeCount=document.getElementById('homeSlideCount');
+const homeEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let homeItems=[],homeIndex=0,homeTimer=null;
+function homeMediaUrl(item){return item.external_url||(item.storage_path?homeSupabase.storage.from(homeBucket).getPublicUrl(item.storage_path).data.publicUrl:'');}
+function stopHomeTimer(){if(homeTimer){clearInterval(homeTimer);homeTimer=null;}}
+function startHomeTimer(){stopHomeTimer();if(homeItems.length>1)homeTimer=setInterval(()=>showHomeSlide((homeIndex+1)%homeItems.length),5000);}
+function showHomeSlide(index){
+ if(!homeItems.length)return;
+ homeIndex=(index+homeItems.length)%homeItems.length;
+ const item=homeItems[homeIndex],url=homeMediaUrl(item),isVideo=item.media_type==='video';
+ homeStage.innerHTML=isVideo
+  ? '<video controls playsinline preload="metadata" src="'+homeEsc(url)+'" aria-label="'+homeEsc(item.title||'Talent Hunt video')+'"></video>'
+  : '<img src="'+homeEsc(url)+'" alt="'+homeEsc(item.title||'Talent Hunt academy activity')+'">';
+ homeTitle.textContent=item.title||'Talent Hunt academy activity';
+ homeDescription.textContent=item.description||'Training sessions, matches, tournaments and academy achievements.';
+ homeAlbum.textContent=item.album||'Academy';
+ homeCount.textContent=(homeIndex+1)+' / '+homeItems.length;
+ homeDots.querySelectorAll('button').forEach((button,i)=>button.classList.toggle('active',i===homeIndex));
+ const video=homeStage.querySelector('video');
+ if(video){video.addEventListener('play',stopHomeTimer);video.addEventListener('pause',startHomeTimer);video.addEventListener('ended',startHomeTimer);stopHomeTimer();}
+ else startHomeTimer();
+}
+async function loadHomeSlides(){
+ const {data,error}=await homeSupabase.from('gallery_items')
+  .select('id,title,description,media_type,storage_path,external_url,album,is_published,display_order,created_at')
+  .eq('is_published',true).order('created_at',{ascending:false}).limit(12);
+ if(error){homeStage.innerHTML='<div class="home-slider-status">The latest gallery is temporarily unavailable. Please visit the full gallery.</div>';console.error('Homepage gallery:',error);return;}
+ homeItems=(data||[]).filter(item=>homeMediaUrl(item));
+ if(!homeItems.length){homeStage.innerHTML='<div class="home-slider-status">Academy photos and videos will appear here after they are published from the Admin Dashboard.</div>';homeCount.textContent='No published media yet';return;}
+ homeDots.innerHTML=homeItems.map((item,i)=>'<button type="button" aria-label="Show slide '+(i+1)+'" '+(i===0?'class="active"':'')+'></button>').join('');
+ homeDots.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>showHomeSlide(i)));
+ showHomeSlide(0);
+}
+document.getElementById('homeSlidePrev').addEventListener('click',()=>{stopHomeTimer();showHomeSlide(homeIndex-1);});
+document.getElementById('homeSlideNext').addEventListener('click',()=>{stopHomeTimer();showHomeSlide(homeIndex+1);});
+const homeSlider=document.getElementById('homeMediaSlider');
+homeSlider.addEventListener('mouseenter',stopHomeTimer);
+homeSlider.addEventListener('mouseleave',()=>{if(!homeStage.querySelector('video')||homeStage.querySelector('video').paused)startHomeTimer();});
+homeSlider.addEventListener('focusin',stopHomeTimer);
+homeSlider.addEventListener('focusout',()=>{if(!homeStage.querySelector('video')||homeStage.querySelector('video').paused)startHomeTimer();});
+loadHomeSlides();
+</script>
+
 </body></html>
