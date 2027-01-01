@@ -154,8 +154,14 @@ function showHomeSlide(index){
  homeCount.textContent=(homeIndex+1)+' / '+homeItems.length;
  homeDots.querySelectorAll('button').forEach((button,i)=>button.classList.toggle('active',i===homeIndex));
  const video=homeStage.querySelector('video');
- if(video){video.addEventListener('play',stopHomeTimer);video.addEventListener('pause',startHomeTimer);video.addEventListener('ended',startHomeTimer);stopHomeTimer();}
- else startHomeTimer();
+ if(video){
+  video.addEventListener('play',stopHomeTimer);
+  video.addEventListener('pause',startHomeTimer);
+  video.addEventListener('ended',startHomeTimer);
+  // A newly displayed video is paused until the visitor presses Play.
+  // Keep the slideshow timer running while it is paused.
+  if(video.paused) startHomeTimer(); else stopHomeTimer();
+ } else startHomeTimer();
 }
 async function loadHomeSlides(){
  const {data,error}=await homeSupabase.from('gallery_items')
