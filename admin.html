@@ -1,347 +1,60 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talent Hunt Admin Dashboard</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Talent Hunt | Admin</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5f2;font-family:Arial;color:#173b2b}
-header{background:#064632;color:white;padding:20px}
-main{max-width:1000px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;margin-bottom:18px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:7px}
-button{background:#087b46;color:white;padding:12px 18px;border:0;border-radius:7px;font-weight:bold;margin:5px;cursor:pointer}
-.danger{background:#b42318}
-.hidden{display:none}
-.item{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px}
-.item img,.item video{width:100%;max-height:230px;object-fit:contain}
-</style>
-</head>
-<body>
-
-<header>
-<h2>TALENT HUNT</h2>
-Sports Association & Cricket Academy
-<h3>Admin Dashboard</h3>
-</header>
-
-<main>
-
-<div class="card" id="login">
-<h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="loginAdmin()">Login</button>
-<button type="button" onclick="sendPasswordReset()">Forgot password?</button>
-<p id="message" aria-live="polite"></p>
-</div>
-
-<div class="card hidden" id="resetPanel">
-<h2>Set a new password</h2>
-<p>Enter and confirm your new Talent Hunt admin password.</p>
-<input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="New password (at least 8 characters)">
-<input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Confirm new password">
-<button type="button" onclick="saveNewPassword()">Update password</button>
-<p id="resetMessage" aria-live="polite"></p>
-</div>
-
-<div id="dashboard" class="hidden">
-
-<div class="card">
-<h2>Welcome, Admin</h2>
-<p>Talent Hunt Sports Management</p>
-<button onclick="logoutAdmin()">Logout</button>
-</div>
-
-<div class="card">
-<h2>Photo & Video Gallery</h2>
-
-<h3>Add New Gallery Item</h3>
-
-<input id="title" placeholder="Title">
-
-<textarea id="description" placeholder="Description"></textarea>
-
-<select id="media_type">
-<option value="video">Video</option>
-<option value="image">Photo</option>
-</select>
-
-<input id="media_url" placeholder="Public media URL">
-
-<input id="album" value="Academy Activities" placeholder="Album">
-
-<input id="display_order" type="number" value="1" placeholder="Display order">
-
-<label>
-<input id="published" type="checkbox" checked style="width:auto">
-Publish on website
-</label>
-
-<br>
-<button onclick="addGallery()">Add to Gallery</button>
-<p id="galleryMessage"></p>
-</div>
-
-<div class="card">
-<h2>Existing Gallery Items</h2>
-<div id="galleryList">Loading...</div>
-</div>
-
-</div>
-</main>
-
-<script>
-const SUPABASE_URL = "https://bjxjuufiootweinmqryt.supabase.co";
-
-// Replace with your actual publishable key from Supabase API Keys.
-const SUPABASE_ANON_KEY = "sb_publishable_uBz5-aZdj1lMRytlRnuPvQ_ZeXs-fxz";
-
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_ANON_KEY
-);
-
-let currentProfile = null;
-
-async function sendPasswordReset(){
-const email=document.getElementById("email").value.trim();
-const msg=document.getElementById("message");
-if(!email){msg.textContent="Enter your Talent Hunt email address first.";return;}
-msg.textContent="Sending password recovery email...";
-const {error}=await db.auth.resetPasswordForEmail(email,{
-redirectTo:window.location.origin+"/admin.html"
-});
-msg.textContent=error
-?"Could not send recovery email: "+error.message
-:"If an account exists for this email, a password recovery link has been sent. Open it to set a new password.";
+:root{--forest:#0b3828;--deep:#06251b;--green:#176b49;--gold:#d8b65e;--cream:#f5f5ed;--ink:#17271e;--muted:#68776e;--line:#dce5dc}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 system-ui,sans-serif}.wrap{width:min(1000px,calc(100% - 28px));margin:auto}.bar{background:var(--deep);color:#fff;padding:18px 0}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900}.brand small{display:block;color:#b9d879;font-size:11px;letter-spacing:1px}.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 15px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#edf4e9;color:var(--forest)}.btn.danger{background:#a33131}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0}.muted{color:var(--muted)}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin:5px 0 14px}label{font-weight:750;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:#f4f7f1;border-radius:12px;padding:17px}.tile b{display:block;font-size:22px;color:var(--forest)}.hidden{display:none!important}.notice{padding:12px;background:#fff7e2;border:1px solid #ead8a2;border-radius:10px;color:#5d4a1e;margin:12px 0}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{border:1px solid var(--line);background:white;border-radius:9px;padding:10px;cursor:pointer}.nav button.active{background:var(--forest);color:white}.list{display:grid;gap:8px}.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.media-card{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}.media-card img,.media-card video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8eee6;border-radius:8px}.media-card p{margin:6px 0}.status{margin:10px 0;padding:10px;border-radius:8px;background:#eef5eb}.status.error{background:#fff0ed;color:#8b2920}@media(max-width:650px){.grid,.tiles,.media-grid{grid-template-columns:1fr}.panel{padding:16px}.bar .wrap{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header class="bar"><div class="wrap"><div class="brand">TALENT HUNT ADMIN<small>SPORTS ASSOCIATION & CRICKET ACADEMY</small></div><a href="/" style="color:#fff">← Public website</a></div></header>
+<main class="wrap">
+<section class="panel" id="setup"><h1>Admin sign in</h1><p class="muted">Founder and approved staff only. Sign in using your Supabase Auth email and password.</p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button class="btn" id="login">Sign in</button> <button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button><p class="muted" id="authMessage" aria-live="polite">Your account must already exist in Supabase Authentication and have gallery permission.</p></section>
+<section class="panel hidden" id="resetPanel"><h1>Set a new password</h1><p class="muted">Enter a new password for your Talent Hunt admin account.</p><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter the new password again"><button class="btn" id="savePassword" type="button">Update password</button><p class="muted" id="resetMessage" aria-live="polite"></p></section>
+<section class="panel hidden" id="dashboard"><h1>Gallery management</h1><p class="muted" id="signedInAs"></p><div class="tiles"><div class="tile"><b id="galleryCount">0</b>Gallery items</div><div class="tile"><b id="publishedCount">0</b>Published</div><div class="tile"><b id="draftCount">0</b>Unpublished</div></div>
+<div class="nav" style="margin:18px 0"><button class="active" data-tab="gallery">Gallery uploads</button><button id="signout" class="secondary">Sign out</button></div>
+<div id="tabContent">
+<h2>Upload photo or video</h2><p class="muted">Images and MP4/WebM videos up to 50 MB each.</p>
+<form id="uploadForm"><div class="grid"><div><label for="mediaTitle">Title</label><input id="mediaTitle" required maxlength="140" placeholder="e.g. Morning cricket coaching"></div><div><label for="album">Album</label><select id="album"><option value="Training">Training</option><option value="Matches">Matches</option><option value="Events">Events</option><option value="Achievements">Achievements</option><option value="General">General</option></select></div></div>
+<label for="mediaDescription">Description</label><textarea id="mediaDescription" rows="3" maxlength="1000" placeholder="Add a short description (optional)"></textarea>
+<label for="mediaFile">Choose photo or video</label><input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required>
+<label style="display:flex;align-items:center;gap:8px;margin:4px 0 16px"><input id="publishNow" type="checkbox" checked style="width:auto;margin:0"> Publish on public gallery immediately</label>
+<button class="btn" id="uploadButton" type="submit">Upload media</button></form><div id="uploadStatus" class="status" role="status">Ready for upload.</div>
+<h2>Your gallery media</h2><button class="btn secondary" id="refresh">Refresh list</button><div id="mediaList" class="media-grid" style="margin-top:14px"></div>
+</div></section></main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL="https://bjxjuufiootweinmqryt.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_uBz5-aZdj1lMRytlRnuPvQ_ZeXs-fxz";
+const BUCKET='talent-hunt-media';
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{detectSessionInUrl:true,flowType:'pkce'}});
+const $=id=>document.getElementById(id);
+let currentUser=null;
+const say=(message,error=false)=>{$('uploadStatus').textContent=message;$('uploadStatus').classList.toggle('error',error)};
+function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function showDashboard(user){
+ const {data:profile,error}=await supabase.from('profiles').select('role,can_manage_gallery').eq('id',user.id).single();
+ if(error||!profile||(profile.role!=='founder'&&!profile.can_manage_gallery)) throw new Error('This account does not have gallery management permission. Ask the founder to verify the profile permissions.');
+ currentUser=user;$('setup').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedInAs').textContent='Signed in as '+user.email;await loadMedia();
 }
-
-async function saveNewPassword(){
-const password=document.getElementById("newPassword").value;
-const confirm=document.getElementById("confirmPassword").value;
-const msg=document.getElementById("resetMessage");
-if(password.length<8){msg.textContent="Use at least 8 characters.";return;}
-if(password!==confirm){msg.textContent="The passwords do not match.";return;}
-msg.textContent="Updating password...";
-const {error}=await db.auth.updateUser({password});
-if(error){msg.textContent="Password update failed: "+error.message;return;}
-msg.textContent="Password updated. You can now sign in with your new password.";
-await db.auth.signOut();
-document.getElementById("resetPanel").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
-document.getElementById("password").value="";
-document.getElementById("newPassword").value="";
-document.getElementById("confirmPassword").value="";
-document.getElementById("message").textContent="Your password has been updated. Sign in below.";
+async function loadMedia(){
+ const {data,error}=await supabase.from('gallery_items').select('*').order('created_at',{ascending:false});
+ if(error){say('Could not load gallery: '+error.message,true);return}
+ $('galleryCount').textContent=data.length;$('publishedCount').textContent=data.filter(x=>x.is_published).length;$('draftCount').textContent=data.filter(x=>!x.is_published).length;
+ $('mediaList').innerHTML=data.map(item=>{
+  const path=item.storage_path;
+  const mediaUrl=item.external_url||(path?supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl:'');
+  const preview=item.media_type==='video'?'<video controls preload="metadata" src="'+safeText(mediaUrl)+'"></video>':'<img loading="lazy" src="'+safeText(mediaUrl)+'" alt="'+safeText(item.title)+'">';
+  return '<article class="media-card">'+preview+'<p><strong>'+safeText(item.title)+'</strong></p><p class="muted">'+safeText(item.album)+' · '+(item.is_published?'Published':'Draft')+'</p><button class="btn secondary" data-toggle="'+item.id+'" data-published="'+item.is_published+'">'+(item.is_published?'Unpublish':'Publish')+'</button> <button class="btn danger" data-delete="'+item.id+'" data-path="'+safeText(path||'')+'">Delete</button></article>';
+ }).join('')||'<p class="muted">No media uploaded yet.</p>';
+ $('mediaList').querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',async()=>{const {error}=await supabase.from('gallery_items').update({is_published:b.dataset.published!=='true'}).eq('id',b.dataset.toggle);if(error)say('Update failed: '+error.message,true);else{say('Publication status updated.');await loadMedia();}}));
+ $('mediaList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Delete this gallery item and its stored file?'))return;const path=b.dataset.path;if(path){const {error:storageError}=await supabase.storage.from(BUCKET).remove([path]);if(storageError){say('File delete failed: '+storageError.message,true);return;}}const {error}=await supabase.from('gallery_items').delete().eq('id',b.dataset.delete);if(error)say('Database delete failed: '+error.message,true);else{say('Gallery item deleted.');await loadMedia();}}));
 }
-
-db.auth.onAuthStateChange((event)=>{
-if(event==="PASSWORD_RECOVERY"){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("resetPanel").classList.remove("hidden");
-document.getElementById("resetMessage").textContent="Recovery link verified. Choose a new password.";
-}
-});
-
-async function loginAdmin(){
-
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const msg=document.getElementById("message");
-
-msg.textContent="Checking login...";
-
-const {data,error}=await db.auth.signInWithPassword({
-email,password
-});
-
-if(error){
-msg.textContent=error.message;
-return;
-}
-
-const {data:profile,error:profileError}=await db
-.from("profiles")
-.select("*")
-.eq("id",data.user.id)
-.single();
-
-if(profileError || !profile){
-await db.auth.signOut();
-msg.textContent="Could not verify your Founder profile: "+(profileError?.message||"No profile row found for this signed-in user.")+" Please check that the profiles row ID matches your Authentication user ID.";
-return;
-}
-
-const isFounder=profile.role==="founder";
-const canManageGallery=profile.can_manage_gallery===true;
-if(!isFounder && !canManageGallery){
-await db.auth.signOut();
-msg.textContent="Profile found, but gallery permission is missing. Current role: "+String(profile.role)+"; can_manage_gallery: "+String(profile.can_manage_gallery)+".";
-return;
-}
-
-currentProfile=profile;
-
-document.getElementById("login").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-
-loadGallery();
-}
-
-async function loadGallery(){
-
-const list=document.getElementById("galleryList");
-list.textContent="Loading gallery...";
-
-const {data,error}=await db
-.from("gallery_items")
-.select("*")
-.order("display_order",{ascending:true});
-
-if(error){
-list.textContent=error.message;
-return;
-}
-
-list.innerHTML="";
-
-if(!data.length){
-list.textContent="No gallery items found.";
-return;
-}
-
-data.forEach(item=>{
-
-const div=document.createElement("div");
-div.className="item";
-
-const heading=document.createElement("h3");
-heading.textContent=item.title || "Untitled";
-div.appendChild(heading);
-
-if(item.external_url){
-
-const media=item.media_type==="video"
-?document.createElement("video")
-:document.createElement("img");
-
-media.src=item.external_url;
-
-if(item.media_type==="video"){
-media.controls=true;
-}
-
-div.appendChild(media);
-}
-
-const status=document.createElement("p");
-status.textContent=item.is_published
-?"Published":"Not published";
-div.appendChild(status);
-
-const toggle=document.createElement("button");
-toggle.textContent=item.is_published
-?"Unpublish":"Publish";
-
-toggle.onclick=()=>toggleGallery(item.id,!item.is_published);
-div.appendChild(toggle);
-
-const del=document.createElement("button");
-del.textContent="Delete";
-del.className="danger";
-del.onclick=()=>deleteGallery(item.id);
-div.appendChild(del);
-
-list.appendChild(div);
-});
-}
-
-async function addGallery(){
-
-const msg=document.getElementById("galleryMessage");
-
-const title=document.getElementById("title").value.trim();
-const url=document.getElementById("media_url").value.trim();
-
-if(!title || !url){
-msg.textContent="Enter title and public media URL.";
-return;
-}
-
-try{
-new URL(url);
-}catch(e){
-msg.textContent="Enter a valid URL.";
-return;
-}
-
-const {error}=await db.from("gallery_items").insert({
-title,
-description:document.getElementById("description").value,
-media_type:document.getElementById("media_type").value,
-external_url:url,
-storage_path:null,
-album:document.getElementById("album").value || "Academy Activities",
-is_published:document.getElementById("published").checked,
-display_order:Number(document.getElementById("display_order").value)||1,
-created_by:currentProfile.id
-});
-
-if(error){
-msg.textContent=error.message;
-return;
-}
-
-msg.textContent="Gallery item added successfully.";
-
-document.getElementById("title").value="";
-document.getElementById("media_url").value="";
-document.getElementById("description").value="";
-
-loadGallery();
-}
-
-async function toggleGallery(id,value){
-
-const {error}=await db
-.from("gallery_items")
-.update({is_published:value})
-.eq("id",id);
-
-if(error){
-alert(error.message);
-return;
-}
-
-loadGallery();
-}
-
-async function deleteGallery(id){
-
-if(!confirm("Delete this gallery item?"))return;
-
-const {error}=await db
-.from("gallery_items")
-.delete()
-.eq("id",id);
-
-if(error){
-alert(error.message);
-return;
-}
-
-loadGallery();
-}
-
-async function logoutAdmin(){
-await db.auth.signOut();
-location.reload();
-}
-</script>
-</body>
-</html>
+$('forgotPassword').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){$('authMessage').textContent='Enter your Talent Hunt email address first.';return;}$('forgotPassword').disabled=true;$('authMessage').textContent='Sending password recovery email…';const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/admin.html'});$('forgotPassword').disabled=false;$('authMessage').textContent=error?'Could not send recovery email: '+error.message:'If an account exists for this email, a password recovery link has been sent. Open it on this device to set a new password.';});
+$('savePassword').addEventListener('click',async()=>{const password=$('newPassword').value,confirm=$('confirmPassword').value;if(password.length<8){$('resetMessage').textContent='Use at least 8 characters.';return;}if(password!==confirm){$('resetMessage').textContent='The passwords do not match.';return;}$('savePassword').disabled=true;$('resetMessage').textContent='Updating password…';const {error}=await supabase.auth.updateUser({password});$('savePassword').disabled=false;if(error){$('resetMessage').textContent='Password update failed: '+error.message;return;}$('resetMessage').textContent='Password updated. Please sign in with your new password.';await supabase.auth.signOut();$('resetPanel').classList.add('hidden');$('setup').classList.remove('hidden');$('password').value='';$('newPassword').value='';$('confirmPassword').value='';$('authMessage').textContent='Your password has been updated. Sign in below.';});
+supabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){$('setup').classList.add('hidden');$('dashboard').classList.add('hidden');$('resetPanel').classList.remove('hidden');$('resetMessage').textContent='Recovery link verified. Choose a new password.';}});
+$('login').addEventListener('click',async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password){$('authMessage').textContent='Enter your email and password.';return;}$('login').disabled=true;$('authMessage').textContent='Signing in…';const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){$('authMessage').textContent=error.message;$('login').disabled=false;return;}try{await showDashboard(data.user);}catch(e){$('authMessage').textContent=e.message;await supabase.auth.signOut();$('login').disabled=false;}});
+$('uploadForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;const file=$('mediaFile').files[0];if(!file){say('Choose a photo or video first.',true);return;}if(file.size>50*1024*1024){say('The selected file exceeds the 50 MB limit.',true);return;}const isImage=file.type.startsWith('image/'),isVideo=file.type.startsWith('video/');if(!isImage&&!isVideo){say('Choose a supported image or video file.',true);return;}const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');const path='gallery/'+Date.now()+'-'+crypto.randomUUID()+'.'+ext;$('uploadButton').disabled=true;say('Uploading file…');const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(uploadError){say('Upload failed: '+uploadError.message,true);$('uploadButton').disabled=false;return;}const {error:insertError}=await supabase.from('gallery_items').insert({title:$('mediaTitle').value.trim(),description:$('mediaDescription').value.trim(),media_type:isVideo?'video':'image',storage_path:path,album:$('album').value,is_published:$('publishNow').checked,created_by:currentUser.id});if(insertError){await supabase.storage.from(BUCKET).remove([path]);say('File uploaded, but saving gallery details failed: '+insertError.message,true);$('uploadButton').disabled=false;return;}$('uploadForm').reset();$('publishNow').checked=true;say('Upload complete.');$('uploadButton').disabled=false;await loadMedia();});
+$('refresh').addEventListener('click',loadMedia);
+$('signout').addEventListener('click',async()=>{await supabase.auth.signOut();currentUser=null;$('dashboard').classList.add('hidden');$('setup').classList.remove('hidden');$('password').value='';$('login').disabled=false;$('authMessage').textContent='You have signed out.';});
+const {data:{session}}=await supabase.auth.getSession();if(session){try{await showDashboard(session.user);}catch(e){$('authMessage').textContent=e.message;await supabase.auth.signOut();}}
+</script></body></html>
