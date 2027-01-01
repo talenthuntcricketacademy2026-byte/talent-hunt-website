@@ -35,7 +35,17 @@ Sports Association & Cricket Academy
 <input id="email" type="email" placeholder="Admin email">
 <input id="password" type="password" placeholder="Password">
 <button onclick="loginAdmin()">Login</button>
-<p id="message"></p>
+<button type="button" onclick="sendPasswordReset()">Forgot password?</button>
+<p id="message" aria-live="polite"></p>
+</div>
+
+<div class="card hidden" id="resetPanel">
+<h2>Set a new password</h2>
+<p>Enter and confirm your new Talent Hunt admin password.</p>
+<input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="New password (at least 8 characters)">
+<input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Confirm new password">
+<button type="button" onclick="saveNewPassword()">Update password</button>
+<p id="resetMessage" aria-live="polite"></p>
 </div>
 
 <div id="dashboard" class="hidden">
@@ -96,6 +106,47 @@ SUPABASE_ANON_KEY
 );
 
 let currentProfile = null;
+
+async function sendPasswordReset(){
+const email=document.getElementById("email").value.trim();
+const msg=document.getElementById("message");
+if(!email){msg.textContent="Enter your Talent Hunt email address first.";return;}
+msg.textContent="Sending password recovery email...";
+const {error}=await db.auth.resetPasswordForEmail(email,{
+redirectTo:window.location.origin+"/admin.html"
+});
+msg.textContent=error
+?"Could not send recovery email: "+error.message
+:"If an account exists for this email, a password recovery link has been sent. Open it to set a new password.";
+}
+
+async function saveNewPassword(){
+const password=document.getElementById("newPassword").value;
+const confirm=document.getElementById("confirmPassword").value;
+const msg=document.getElementById("resetMessage");
+if(password.length<8){msg.textContent="Use at least 8 characters.";return;}
+if(password!==confirm){msg.textContent="The passwords do not match.";return;}
+msg.textContent="Updating password...";
+const {error}=await db.auth.updateUser({password});
+if(error){msg.textContent="Password update failed: "+error.message;return;}
+msg.textContent="Password updated. You can now sign in with your new password.";
+await db.auth.signOut();
+document.getElementById("resetPanel").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("password").value="";
+document.getElementById("newPassword").value="";
+document.getElementById("confirmPassword").value="";
+document.getElementById("message").textContent="Your password has been updated. Sign in below.";
+}
+
+db.auth.onAuthStateChange((event)=>{
+if(event==="PASSWORD_RECOVERY"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("resetPanel").classList.remove("hidden");
+document.getElementById("resetMessage").textContent="Recovery link verified. Choose a new password.";
+}
+});
 
 async function loginAdmin(){
 
