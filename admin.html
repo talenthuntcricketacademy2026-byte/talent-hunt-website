@@ -70,7 +70,7 @@ $('uploadForm').addEventListener('submit',async e=>{
   say('Uploading '+(i+1)+' of '+files.length+': '+file.name);
   const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
   if(uploadError){failed.push(file.name+' (upload: '+uploadError.message+')');continue;}
-  const fileLabel=file.name.replace(/\\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+  const fileLabel=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
   const title=files.length===1?baseTitle:(baseTitle+' — '+fileLabel).slice(0,140);
   const {error:insertError}=await supabase.from('gallery_items').insert({title,description,media_type:isVideo?'video':'image',storage_path:path,album,is_published:publish,created_by:currentUser.id});
   if(insertError){await supabase.storage.from(BUCKET).remove([path]);failed.push(file.name+' (details: '+insertError.message+')');continue;}
